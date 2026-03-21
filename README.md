@@ -19,7 +19,7 @@ FastAPI-проект для управления контентом лендин
 
 ## Quick Start
 
-Создай локальный файл `.env`, используя шаблон из `.env.example`:
+Создай локальный файл `.env`:
 
 ```env
 DATABASE_URL=postgresql+asyncpg://postgres:password@localhost:5432/landing_db
