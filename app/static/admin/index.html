@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Admin</title>
+    <link rel="stylesheet" href="/static/admin/styles.css">
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div>
+                <p class="eyebrow">Landing CMS</p>
+                <h1>Admin panel</h1>
+                <p class="sidebar-copy">
+                    Собственная админка поверх FastAPI CRUD. Сейчас все существующие модели подключены в одном интерфейсе.
+                </p>
+            </div>
+
+            <nav id="entity-nav" class="nav"></nav>
+
+            <div class="sidebar-card">
+                <p class="sidebar-card-title">Routes</p>
+                <code id="route-list"></code>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="page-header">
+                <div>
+                    <p id="entity-eyebrow" class="eyebrow">Entity</p>
+                    <h2 id="entity-title">Manage records</h2>
+                </div>
+                <button id="refresh-button" class="ghost-button" type="button">Refresh</button>
+            </header>
+
+            <section class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="panel-title">Editor</p>
+                        <p id="entity-description" class="panel-subtitle"></p>
+                    </div>
+                    <span id="form-mode-badge" class="badge">Create mode</span>
+                </div>
+
+                <form id="entity-form" class="entity-form">
+                    <input id="record-id" type="hidden">
+                    <div id="dynamic-fields" class="dynamic-fields"></div>
+
+                    <div class="form-actions">
+                        <button id="submit-button" class="primary-button" type="submit">Create</button>
+                        <button id="cancel-button" class="ghost-button" type="button" hidden>Cancel edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel table-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="panel-title">Records</p>
+                        <p id="table-meta" class="panel-subtitle">Loading data...</p>
+                    </div>
+                    <span id="status-badge" class="status-badge">Idle</span>
+                </div>
+
+                <div id="feedback" class="feedback" hidden></div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr id="table-head-row"></tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/admin/app.js" defer></script>
+</body>
+</html>

@@ -3,21 +3,26 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class CaseFeatureBase(BaseModel):
+class CaseFeatureData(BaseModel):
     text: str | None = Field(default=None, max_length=255)
     sort_order: int = Field(default=0, ge=0)
 
 
-class CaseFeatureCreate(CaseFeatureBase):
+class CaseFeatureCreate(CaseFeatureData):
+    case_id: UUID
+
+
+class CaseFeatureNestedCreate(CaseFeatureData):
     pass
 
 
 class CaseFeatureUpdate(BaseModel):
+    case_id: UUID | None = None
     text: str | None = Field(default=None, max_length=255)
     sort_order: int | None = Field(default=None, ge=0)
 
 
-class CaseFeatureResponse(CaseFeatureBase):
+class CaseFeatureResponse(CaseFeatureData):
     id: UUID
     case_id: UUID
 
@@ -38,7 +43,7 @@ class CaseCardBase(BaseModel):
 
 
 class CaseCardCreate(CaseCardBase):
-    features: list[CaseFeatureCreate] = Field(default_factory=list)
+    features: list[CaseFeatureNestedCreate] = Field(default_factory=list)
 
 
 class CaseCardUpdate(BaseModel):
